@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KSF Adhesion Form</title>
+</head>
+<body>
+
+<h2>FICHE D’ADHÉSION – KSF</h2>
+
+<form id="form">
+  <input type="text" placeholder="Full Name" id="fullName" required><br><br>
+
+  <select id="gender">
+    <option>Male</option>
+    <option>Female</option>
+  </select><br><br>
+
+  <input type="date" id="dob"><br><br>
+
+  <input type="tel" placeholder="Phone Number" id="phone"><br><br>
+
+  <input type="email" placeholder="Email" id="email"><br><br>
+
+  <input type="text" placeholder="Address" id="address"><br><br>
+
+  <input type="text" placeholder="Profession" id="profession"><br><br>
+
+  <input type="text" placeholder="Photo Link (Google Drive)" id="photo"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<p id="response"></p>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyxqn0s97u4kewKwmnEDTYGzskEkyU8JAhy3PXvnhyexE2O2O7HO3Schp3DqpxiLMMuHA/exec";
+
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    fullName: document.getElementById("fullName").value,
+    gender: document.getElementById("gender").value,
+    dob: document.getElementById("dob").value,
+    phone: document.getElementById("phone").value,
+    email: document.getElementById("email").value,
+    address: document.getElementById("address").value,
+    profession: document.getElementById("profession").value,
+    photoLink: document.getElementById("photo").value
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    document.getElementById("response").innerHTML =
+      "✅ Inscription réussie ! ID: " + res.memberId;
+  })
+  .catch(err => {
+    document.getElementById("response").innerHTML =
+      "❌ Error sending data";
+  });
+});
+</script>
+
+</body>
+</html>
